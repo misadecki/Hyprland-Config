@@ -215,6 +215,9 @@ return {
             '--compile-commands-dir=build',
             '--fallback-style={BasedOnStyle: Microsoft, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 80, BreakBeforeBraces: Attach, PointerAlignment: Left}',
             '--header-insertion=never',
+            '--query-driver=/home/cardaver/zephyr-sdk-0.16.9-rc3/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc',
+            '--compile-commands-dir=/home/cardaver/microros_ws/araneo-project/firmware/build',
+            '--background-index',
           },
           root_dir = function(fname)
             return require('lspconfig.util').root_pattern('compile_commands.json', 'platformio.ini', '.git')(fname)

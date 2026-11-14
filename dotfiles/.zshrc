@@ -167,8 +167,11 @@ function idf-new() {
 alias otchlan="cd /home/cardaver/software/otchlan && ./otchlan /cp5 && cd -"
 export PICO_SDK_PATH="$HOME/software/pico-sdk"
 
+# Ubuntu Config
 if [ -f /etc/os-release ] && grep -q "Ubuntu" /etc/os-release; then
+  # Here insert Ubuntu configuration
     export STARSHIP_CONFIG="$HOME/.config/starship_ubuntu.toml"
+    source /opt/ros/jazzy/setup.zsh
 else
     export STARSHIP_CONFIG="$HOME/.config/starship.toml"
 fi
@@ -193,5 +196,17 @@ alias u="distrobox enter ubuntu"
 alias us="distrobox stop ubuntu"
 
 # ZephyrOS environment
-alias zephyr-env='source ~/zephyrproject/.venv/bin/activate && source ~/zephyrproject/zephyr/zephyr-env.sh'
+alias zephyr-env='source ~/zephyr-workspace/.venv/bin/activate &&
+  source ~/zephyr-workspace/zephyrproject/zephyr/zephyr-env.sh'
 alias bmp-flash='arm-none-eabi-gdb -nx --batch -ex "target extended-remote /dev/ttyACM0" -ex "monitor swdp_scan" -ex "attach 1" -ex "load" -ex "detach" build/zephyr/zephyr.elf'
+alias zdev='docker exec -it -u root zephyr-dev bash'
+alias ksync="sudo chown -R $USER: ~/microros_ws/araneo-project/firmware/build ; sed -i -e 's|/workspace|/home/cardaver/microros_ws|g' -e 's|/opt/toolchains/zephyr-sdk-0.16.9-rc3|/home/cardaver/zephyr-sdk-0.16.9-rc3|g' /home/cardaver/microros_ws/araneo-project/firmware/build/compile_commands.json"
+
+if [[ -n "$CONTAINER_ID" && -n "$KITTY_WINDOW_ID" ]]; then
+    autoload -Uz add-zsh-hook
+    _save_cwd_for_kitty() {
+        mkdir -p "$HOME/.cache"
+        echo "$PWD" > "$HOME/.cache/kitty-cwd-${KITTY_WINDOW_ID}"
+    }
+    add-zsh-hook precmd _save_cwd_for_kitty
+fi

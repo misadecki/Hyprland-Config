@@ -14,13 +14,21 @@ $git_status\
 [](fg:#c0e4f2 bg:#86BBD8)\
 $c$elixir$elm$golang$python$haskell\
 [](fg:#86BBD8 bg:#06969A)\
-$java$julia$nodejs$nim$rust$docker_context\
+$java$julia$nodejs$nim$rust$docker_context${custom.incontainer}\
 [ ](fg:#06969A)\
 """
+
+[custom.incontainer]
+when = "test -f /.dockerenv"
+command = "echo"
+symbol = " "
+style = "bg:#06969A fg:#ffffff bold"
+format = '[ $symbol$context ]($style)'
 
 [username]
 show_always = true
 style_user = "bg:#1793d1 fg:#ffffff bold"
+style_root = "bg:#1793d1 fg:#ff0000 bold"
 format = '[ $user ]($style)'
 
 [directory]
