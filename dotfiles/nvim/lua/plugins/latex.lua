@@ -9,6 +9,16 @@ return {
         greek = 1,
         math_symbols = 1,
       }
+      vim.g.vimtex_compiler_latexmk = {
+        options = {
+          '-pdf',
+          '-interaction=nonstopmode',
+          '-synctex=1',
+          '-file-line-error',
+          '-lualatex',
+          '-outdir=build',
+        },
+      }
       vim.api.nvim_create_autocmd('FileType', {
         pattern = 'tex',
         callback = function()
