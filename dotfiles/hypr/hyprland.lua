@@ -72,9 +72,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprshade on ~/.config/hypr/shaders/vibrance.glsl")
 	hl.exec_cmd("mpv --no-video ~/.config/hypr/startup.mp3")
 	hl.exec_cmd("waybar")
-	hl.exec_cmd("sleep 3 && hyprctl reload")
+	-- hl.exec_cmd("sleep 3 && hyprctl reload")
 	hl.exec_cmd("systemctl --user start opentabletdriver.service")
-	hl.exec_cmd("hyprshade on ~/.config/hypr/shaders/vibrance.glsl")
 	-- hl.exec_cmd("nm-applet")
 	-- hl.exec_cmd("waybar & hyprpaper & firefox")
 end)
@@ -139,6 +138,7 @@ hl.config({
 	decoration = {
 		rounding = 10,
 		rounding_power = 2,
+		screen_shader = os.getenv("HOME") .. "/.config/hypr/shaders/vibrance.glsl",
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
@@ -329,8 +329,8 @@ hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprctl dispatch dpms on"), { 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/touchpad-toggle.sh"))
 
 -- Bluetooth
-
-hl.bind("XF86Bluetooth", hl.dsp.exec_cmd("sh -c 'pkill -x rofi || rofi-bluetooth'"))
+hl.bind("XF86Bluetooth", hl.dsp.exec_cmd("~/.config/hypr/scripts/bluetooth_toggle.sh"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("sh -c 'pkill -x rofi || rofi-bluetooth'"))
 
 -- Notifications
 
@@ -476,18 +476,3 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
-
--- Hyprland-run windowrule
-hl.window_rule({
-	name = "move-hyprland-run",
-	match = { class = "hyprland-run" },
-
-	move = "20 monitor_h-120",
-	float = true,
-})
-
--- hl.window_rule({
--- 	name = "pyprland-dropterm",
--- 	match = { class = "kitty-dropterm" },
--- 	animation = "slide top",
--- })
