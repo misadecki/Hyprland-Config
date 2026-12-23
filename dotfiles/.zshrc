@@ -214,7 +214,7 @@ fi
 # opencode
 export PATH=/home/cardaver/.opencode/bin:$PATH
 # ssh passphrase
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
 
 # ytdlp
 alias ytopus='yt-dlp -f "ba[acodec=opus]/ba" -x --audio-format opus --cookies-from-browser "firefox:/home/cardaver/.mozilla/firefox/ofg7593v.default-release"'
