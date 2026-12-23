@@ -76,7 +76,12 @@
     "clock": {
         "timezone": "Europe/Warsaw",
         "format": "{:%a %d %b %Y | %H:%M}",
-        "tooltip-format": "<big><tt><small>{calendar}</small></tt></big>",
+        "tooltip": true,
+        "tooltip-format": "<span size='16pt'><tt>{calendar}</tt></span>",
+        "calendar": {
+            "mode": "month",
+            "iso8601": true,
+        },
         "on-click": "~/.config/hypr/scripts/float_calendar.sh"
     },
 

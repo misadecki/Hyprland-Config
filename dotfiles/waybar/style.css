@@ -11,11 +11,15 @@ window#waybar {
   color: @primary;
 }
 tooltip {
-  background: @background;
+  background-image: none;
+  background-color: @background;
+  border: 1px solid @primary;
   border-radius: 10px;
-  border-width: 10px;
-  border-style: solid;
-  border-color: #11111b;
+  box-shadow: none;
+}
+tooltip label {
+  color: @primary;
+  padding: 6px;
 }
 menu menuitem:hover {
   background-color: rgba(150, 216, 255, 0.1);
